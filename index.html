@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Tasks — Workspace</title>
+<title>Tasks</title>
 <link rel="stylesheet" href="./style.css">
 <script src="./app.js" defer></script>
 </head>
 <body>
-<header><a class="brand" href="./"><span class="logo">✦</span> Tasks <small>WORKSPACE</small></a><div id="account" hidden><span id="user"></span><button id="logout" class="ghost">Sair</button></div></header>
+<header><a class="brand" href="./">Tasks <small>Internal</small></a><div id="account" hidden><span id="user"></span><button id="logout" class="ghost">Sair</button></div></header>
 <main>
 <section id="login" class="login panel">
-<p class="eyebrow">PRIVATE WORKSPACE</p><h1>Seu trabalho, em ordem.</h1><p class="muted">Conecte sua conta GitHub ao repositório privado da equipe.</p>
+<h1>Entrar</h1><p class="muted">Acesso ao painel de projetos.</p>
 <form id="loginForm">
-<label>Repositório de dados privado<input id="repo" required placeholder="usuario/tasks-data" autocomplete="off" spellcheck="false"></label>
-<label>Token de acesso do GitHub<input id="token" type="password" required autocomplete="off" spellcheck="false"></label>
+<label>Repositório de dados<input id="repo" required value="jordanferrary/tasks-data" placeholder="usuario/tasks-data" autocomplete="off" spellcheck="false"><span class="hint">Ainda não tem um? <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">Criar repositório privado</a></span></label>
+<label>Token GitHub<input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"><span class="hint"><a href="https://github.com/settings/personal-access-tokens/new?name=Tasks&amp;expires_in=7&amp;contents=write" target="_blank" rel="noopener noreferrer">Gerar token de acesso ↗</a></span></label>
 <label class="check"><input type="checkbox" id="remember"> Lembrar meu acesso por até 7 dias neste dispositivo</label>
-<p class="hint">Use um token fine-grained limitado ao repositório privado, com Contents: Read and write. Não compartilhe seu token. Em computador compartilhado, não marque a opção acima.</p>
-<button class="primary" type="submit">Conectar ao GitHub</button>
+<details class="setup"><summary>Como configurar o acesso?</summary><ol><li>Crie o repositório privado <code>tasks-data</code> com README.</li><li>Gere um token fine-grained, selecionando apenas esse repositório.</li><li>Em Repository permissions, escolha Contents: Read and write.</li><li>Cole o token acima. Não compartilhe credenciais.</li></ol><p class="hint">Lembre o acesso apenas em um dispositivo pessoal.</p></details>
+<button class="primary" type="submit">Entrar</button>
 </form>
-<button id="demo" class="ghost">Experimentar modo local de demonstração</button>
+<button id="demo" class="ghost">Usar sem conta (somente local)</button>
 <p id="loginMessage" role="status"></p>
 </section>
 <section id="workspace" hidden>
-<div class="heading"><div><p class="eyebrow" id="workspaceLabel">WORKSPACE</p><h1 id="heading">Projetos</h1><p class="muted" id="subtitle">Organize suas produções e acompanhe o progresso.</p></div><div class="actions"><button id="refresh" class="ghost">Atualizar</button><button id="save" class="ghost" hidden>Salvar pendências</button><button id="add" class="primary">+ Novo projeto</button></div></div>
+<div class="heading"><div><p class="eyebrow" id="workspaceLabel">WORKSPACE</p><h1 id="heading">Projetos</h1><p class="muted" id="subtitle">Projetos da equipe.</p></div><div class="actions"><button id="refresh" class="ghost">Atualizar</button><button id="save" class="ghost" hidden>Salvar pendências</button><button id="add" class="primary">+ Novo projeto</button></div></div>
 <div id="status" role="status" class="status"></div>
 <div id="overview"><div class="metrics" id="metrics"></div><div class="toolbar"><input id="search" type="search" placeholder="Buscar projetos…" aria-label="Buscar projetos"></div><div id="groups"></div></div>
 <section id="detail" hidden><button id="back" class="ghost">← Todos os projetos</button><div class="detail-head"><div><h2 id="projectTitle"></h2><p id="projectDesc" class="muted"></p></div><div class="actions"><button id="editProject" class="ghost">Editar projeto</button><button id="addTask" class="primary">+ Nova tarefa</button></div></div><div class="progress"><div id="progressBar"></div></div><p id="progressText" class="hint"></p><div class="toolbar"><input id="taskSearch" type="search" placeholder="Buscar tarefas…" aria-label="Buscar tarefas"></div><div id="board" class="board"></div></section>
 </section>
 </main>
 <dialog id="editor"><form id="editForm"><div class="dialog-head"><h2 id="editorTitle">Editor</h2><button type="button" id="closeEditor" class="ghost" aria-label="Fechar">✕</button></div><div id="fields"></div><div class="dialog-actions"><button type="button" id="remove" class="danger" hidden>Excluir</button><span class="spacer"></span><button type="button" id="cancel" class="ghost">Cancelar</button><button type="submit" class="primary">Salvar</button></div></form></dialog>
-<footer>Tasks Workspace · GitHub + armazenamento local opcional</footer>
+
 </body></html>
