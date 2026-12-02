@@ -15,10 +15,9 @@
 <section id="login" class="login panel">
 <h1>Entrar</h1><p class="muted">Acesso ao painel de projetos.</p>
 <form id="loginForm">
-<label>Repositório de dados<input id="repo" required value="jordanferrary/tasks-data" placeholder="usuario/tasks-data" autocomplete="off" spellcheck="false"><span class="hint">Ainda não tem um? <a href="https://github.com/new" target="_blank" rel="noopener noreferrer">Criar repositório privado</a></span></label>
 <label>Token GitHub<input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="github_pat_…"><span class="hint"><a href="https://github.com/settings/personal-access-tokens/new?name=Tasks&amp;expires_in=7&amp;contents=write" target="_blank" rel="noopener noreferrer">Gerar token de acesso ↗</a></span></label>
 <label class="check"><input type="checkbox" id="remember"> Lembrar meu acesso por até 7 dias neste dispositivo</label>
-<details class="setup"><summary>Como configurar o acesso?</summary><ol><li>Crie o repositório privado <code>tasks-data</code> com README.</li><li>Gere um token fine-grained, selecionando apenas esse repositório.</li><li>Em Repository permissions, escolha Contents: Read and write.</li><li>Cole o token acima. Não compartilhe credenciais.</li></ol><p class="hint">Lembre o acesso apenas em um dispositivo pessoal.</p></details>
+<details class="setup"><summary>Como configurar o acesso?</summary><ol><li>Confirme que <a href="https://github.com/jordanferrary/tasks-data/settings" target="_blank" rel="noopener noreferrer">tasks-data</a> está privado.</li><li>Gere um token fine-grained, selecionando apenas <code>tasks-data</code>.</li><li>Em Repository permissions, escolha Contents: Read and write.</li><li>Cole o token acima. Não compartilhe credenciais.</li></ol><p class="hint">Lembre o acesso apenas em um dispositivo pessoal.</p></details>
 <button class="primary" type="submit">Entrar</button>
 </form>
 <button id="demo" class="ghost">Usar sem conta (somente local)</button>
