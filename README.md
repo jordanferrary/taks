@@ -8,10 +8,10 @@ No repositório **taks**, abra Settings → Pages → Build and deployment, esco
 
 ## Configurar a equipe
 
-1. Crie um repositório **privado** separado, por exemplo tasks-data, com um README inicial e branch padrão. Nunca armazene tarefas reais no repositório público taks.
+1. Use o repositório de dados já configurado, **jordanferrary/tasks-data**, com visibilidade privada e branch padrão. Nunca armazene tarefas reais no repositório público taks.
 2. Convide os funcionários autorizados como colaboradores com acesso de escrita.
 3. Cada pessoa deve autenticar-se com sua própria conta GitHub e criar um fine-grained personal access token limitado exclusivamente ao repositório privado de dados, com Contents: Read and write (Metadata: Read obrigatório). Defina expiração curta no GitHub. Algumas organizações exigem aprovação do token; o GitHub pode restringir fine-grained tokens de colaboradores externos, dependendo do proprietário e das políticas. Não use um token compartilhado ou com acesso amplo.
-4. No painel, informe proprietário/repositório e seu token. O arquivo workspace.json é criado no primeiro salvamento e sincronizado pela API oficial. O modo de demonstração não requer GitHub e salva somente neste navegador.
+4. No painel, informe somente seu token. O endereço jordanferrary/tasks-data já está configurado no código. O arquivo workspace.json é criado no primeiro salvamento e sincronizado pela API oficial. O modo de demonstração não requer GitHub e salva somente neste navegador.
 
 ## Sessão e segurança
 
